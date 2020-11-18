@@ -17,7 +17,7 @@ Met svelte krijgen de html pagina's de volgende bestandstype: _index.svelte_
 |export let name|Exporteer een variable die je vervolgens specifiek kunt ophalen, of kan definieëren in de .svelte waar je dit importeert|
 |<slot />|data van app.svelte inladen in de component|
 
-## Form en Events
+## Events
 Om een event toe te voegen gebruik je _on:_ Vervolgens geef je gelijk acher de _on:_ aan welke event je wilt toevoegen, bijvoorbeeld _click_.
 Na dat je de event hebt aangegeven geef je een functie mee die uitgevoerd moet worden. Dit doe je zonder de ( ) haakjes achter de functie.
 ```javascript
@@ -37,6 +37,7 @@ Net zoals in elke eventlistener kun je ook event modifiers toevoegen zoals preve
 <form on:submit|preventDefault={submitFunction}>
 ```
 
+### Lijst modeifiers
 Lijst met mogelijke event modifiers:
 * **preventDefault** Voorkom de standaard uitvoer functie. Handig bij submit knoppen
 * **stopPropagation** Voorkom dat de event het volgende element bereikt. 
@@ -51,7 +52,7 @@ Je kunt events stacken door ze achterelkaar te schrijven:
 on:click|once|capture={...}
 ```
 
-### Binding
+## Binding
 Het is mogelijk om waardes te 'binden' aan elementen met _bind:value_. Met _bind:value={searchTerm}_ kun je waarde meegeven aan een element die je ergens anders vandaan haalt. Bijvoorbeeld uit user input. 
 ```javascript
 <script>
@@ -61,6 +62,123 @@ Het is mogelijk om waardes te 'binden' aan elementen met _bind:value_. Met _bind
 
 <input bind:value={searchTerm} type="search" {required} />
 ```
+de bind:value kan ook gesplaatst worden op:
+* textarea
+* select
+
+### Integers
+Met bind zet svelte de inputwaarde automatisch om naar een nummer als dit mogelijk is. Wanneer je dus een input gebruikt waar je mogelijk integers moet opvangen, kun je de value binden om dit eventueel om te zetten naar nummers:
+```javascript
+<input type=range value={a} min=0 max=10> // uses strings
+// ############################################################
+<input type=range bind:value={a} min=0 max=10> // uses integers
+```
+
+### Checkbox
+Om checkbox te binden, gebruiken we niet de value maar checked. 
+```javascript
+<input type=checkbox bind:checked={yes}>
+```
+De variable 'yes' kun je dan gebruiken met een if/else-statement om andere dingen te laten. 'yes' Gebruikt een boolean om de checked waarde door te geven.
+
+### Group
+Bindings kunnen ook toegepast worden op groups. Zo kun je een verzamelijk aan checkboxes of radiobuttons ook binden om daar, op basis van user input, verschillende functies op los te laten
+```javascript
+<label>
+  <input type=checkbox bind:group={flavours} value="Cookies and cream">
+  Cookies and cream
+</label>
+
+<label>
+  <input type=checkbox bind:group={flavours} value="Mint choc chip">
+  Mint choc chip
+</label>
+
+<label>
+  <input type=checkbox bind:group={flavours} value="Raspberry ripple">
+  Raspberry ripple
+</label>
+```
+
+### Media
+Zelfs <audio> en <video> hebben verschillende eigenschappen die gebind kunnen worden. Die bindings kun je dan weergeven in een video. Zo kun je een volledig custom videoplayer maken. 
+
+#### Eigenschappen die gebind kunnen worden
+
+**Read-only**
+* _duration_
+* _duration_
+* _duration_
+
+**Read-and-Write**
+
+
+## Reactivity
+Met svelte kun je makkelijk interactiviteit toevoegen aan je elementen. Svelte heeft daar zijn eigen declaratie voor: _$:_.
+
+Variablen die zelf 'los staan' en geen verder geen berekeningen uitvoeren worden zelf door svelte reactive aangepast. Stel je hebt een variable _let age = 32_ En die wil je met een knop optellen. Dit kan makkelijk met een event:
+```javascript
+<script>
+  let age = 32
+  function handleClick() {
+    age++
+  }
+</script>
+<h1>{age}</h1> // <<< Dit wordt nu zonder problemen live geupdate met de button hieronder
+<button on:click={handleClick}>Voeg nummer toe </button>
+```
+
+Maar wanneer je een berekening plaatst, zoals dit
+```javascript
+  let age = 32 * 2
+```
+Wordt de header niet meer live geupdate met de waarde van age. Om dit op te lossen, gebruiken we $:
+```javascript 
+  $: age = 32 * 2
+```
+Nu wordt de header wel weer live geupdate met de waarde van age. 
+
+$: is te gebruiken voor bijna alles. Als iets live geupdate moet worden, probeer eerst dit om te zien of dat werkt. 
+
+## Array's
+Om door een array te loopen en daar bijvoorbeeld een lijst van te weergeven op je svelte, gebruik je de #each.
+```HTML
+<ul>
+  {#each data as element}
+    <li>
+       <a href={element.url}>{element.title}</a>
+    </li>
+  {/each}
+</ul>
+```
+
+Als er specifieke data nodig is, gebruik je #if. 
+```javascript 
+{#if x > 10}
+  <p>{x} is greater than 10</p>
+{:else}
+  {#if 5 > x}
+    <p>{x} is less than 5</p>
+  {:else}
+    <p>{x} is between 5 and 10</p>
+  {/if}
+{/if}
+```
+
+Denk eraan dat je de if statement ook altijd moet afsluiten met {/if} alsof het een html tag is.
+
+## Promises
+Voor promisses heeft svelte ook een functie, namelijk #await. Hier geef je in de #await de async function mee, en daarna vang je met :then en :catch de data op. 
+```javascript
+{#await promise}
+  <p>...waiting</p>
+{:then number}
+  <p>The number is {number}</p>
+{:catch error}
+  <p style="color: red">{error.message}</p>
+{/await}
+```
+Denk ook hier weer aan het afsluiten van de await met {/await}.
 
 ## Components
 Met svelte kun je je website makkelijk opdelen in losse stukjes 'components'. En zo'n component kun je bijvoorbeeld de header, footer of een algemeen content stukje inladen. Je kunt een component inladen door het volgende bovenaan je app.svelte te plaatsen:
@@ -160,48 +278,6 @@ Dit geeft het volgende terug:
 > ## data equals
 > Hello Woooooooorld!
 
-## Reactivity
-Met svelte kun je makkelijk interactiviteit toevoegen aan je elementen. Svelte heeft daar zijn eigen declaratie voor: _$:_.
-
-Variablen die zelf 'los staan' en geen verder geen berekeningen uitvoeren worden zelf door svelte reactive aangepast. Stel je hebt een variable _let age = 32_ En die wil je met een knop optellen. Dit kan makkelijk met een event:
-```javascript
-<script>
-  let age = 32
-  function handleClick() {
-    age++
-  }
-</script>
-<h1>{age}</h1> // <<< Dit wordt nu zonder problemen live geupdate met de button hieronder
-<button on:click={handleClick}>Voeg nummer toe </button>
-```
-
-Maar wanneer je een berekening plaatst, zoals dit
-```javascript
-  let age = 32 * 2
-```
-Wordt de header niet meer live geupdate met de waarde van age. Om dit op te lossen, gebruiken we $:
-```javascript 
-  $: age = 32 * 2
-```
-Nu wordt de header wel weer live geupdate met de waarde van age. 
-
-$: is te gebruiken voor bijna alles. Als iets live geupdate moet worden, probeer eerst dit om te zien of dat werkt. 
-
-## Array's
-Om door een array te loopen en daar bijvoorbeeld een lijst van te weergeven op je svelte, gebruik je de #each.
-```HTML
-<ul>
-  {#each data as element}
-    <li>
-       <a href={element.url}>{element.title}</a>
-    </li>
-  {/each}
-</ul>
-```
-
-Als er specifieke data nodig is, gebruik je #if
-
-En als je een promise returnt en de html pas elementen kan aanmaken nadat de promise klaar is met pending, gebruik je #await
 
 
 ## Bronnen
