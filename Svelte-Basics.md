@@ -52,67 +52,6 @@ Je kunt events stacken door ze achterelkaar te schrijven:
 on:click|once|capture={...}
 ```
 
-## Binding
-Het is mogelijk om waardes te 'binden' aan elementen met _bind:value_. Met _bind:value={searchTerm}_ kun je waarde meegeven aan een element die je ergens anders vandaan haalt. Bijvoorbeeld uit user input. 
-```javascript
-<script>
-  export let required;
-  let searchTerm = ""
-</script>
-
-<input bind:value={searchTerm} type="search" {required} />
-```
-de bind:value kan ook gesplaatst worden op:
-* textarea
-* select
-
-### Integers
-Met bind zet svelte de inputwaarde automatisch om naar een nummer als dit mogelijk is. Wanneer je dus een input gebruikt waar je mogelijk integers moet opvangen, kun je de value binden om dit eventueel om te zetten naar nummers:
-```javascript
-<input type=range value={a} min=0 max=10> // uses strings
-// ############################################################
-<input type=range bind:value={a} min=0 max=10> // uses integers
-```
-
-### Checkbox
-Om checkbox te binden, gebruiken we niet de value maar checked. 
-```javascript
-<input type=checkbox bind:checked={yes}>
-```
-De variable 'yes' kun je dan gebruiken met een if/else-statement om andere dingen te laten. 'yes' Gebruikt een boolean om de checked waarde door te geven.
-
-### Group
-Bindings kunnen ook toegepast worden op groups. Zo kun je een verzamelijk aan checkboxes of radiobuttons ook binden om daar, op basis van user input, verschillende functies op los te laten
-```javascript
-<label>
-  <input type=checkbox bind:group={flavours} value="Cookies and cream">
-  Cookies and cream
-</label>
-
-<label>
-  <input type=checkbox bind:group={flavours} value="Mint choc chip">
-  Mint choc chip
-</label>
-
-<label>
-  <input type=checkbox bind:group={flavours} value="Raspberry ripple">
-  Raspberry ripple
-</label>
-```
-
-### Media
-Zelfs <audio> en <video> hebben verschillende eigenschappen die gebind kunnen worden. Die bindings kun je dan weergeven in een video. Zo kun je een volledig custom videoplayer maken. 
-
-#### Eigenschappen die gebind kunnen worden
-
-**Read-only**
-* _duration_
-* _duration_
-* _duration_
-
-**Read-and-Write**
-
-
 ## Reactivity
 Met svelte kun je makkelijk interactiviteit toevoegen aan je elementen. Svelte heeft daar zijn eigen declaratie voor: _$:_.
 
@@ -180,7 +119,7 @@ Voor promisses heeft svelte ook een functie, namelijk #await. Hier geef je in de
 ```
 Denk ook hier weer aan het afsluiten van de await met {/await}.
 
-## Components
+## Components basics
 Met svelte kun je je website makkelijk opdelen in losse stukjes 'components'. En zo'n component kun je bijvoorbeeld de header, footer of een algemeen content stukje inladen. Je kunt een component inladen door het volgende bovenaan je app.svelte te plaatsen:
 ```javascript
 <script>
