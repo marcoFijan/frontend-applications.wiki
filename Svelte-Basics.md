@@ -15,7 +15,7 @@ Met svelte krijgen de html pagina's de volgende bestandstype: _index.svelte_
 |@html|Voor als je html markup wilt gebruiken zoals < strong >|
 |import _ComponentName_ from _ComponentLocatoin_|Importeer je Component.svelte naar je algemene app.svelte|
 |export let name|Exporteer een variable die je vervolgens specifiek kunt ophalen, of kan definieëren in de .svelte waar je dit importeert|
-|<slot />|data van app.svelte inladen in de component|
+|< slot />|data van app.svelte inladen in de component|
 
 ## Events
 Om een event toe te voegen gebruik je _on:_ Vervolgens geef je gelijk acher de _on:_ aan welke event je wilt toevoegen, bijvoorbeeld _click_.
@@ -217,7 +217,18 @@ Dit geeft het volgende terug:
 > ## data equals
 > Hello Woooooooorld!
 
-
+## Javascript
+Wanneer je veel javascript hebt voor een component, kun je ook een aparte javascript helper aanmaken en deze vervolgens inladen met import. Zo blijft het component leesbaar.
+**helper.js**
+```javascript
+export function onInterval(callback, milliseconds) {
+	// a function
+}
+```
+**App.svelte**
+```javascript
+import { onInterval } from './utils.js';
+```
 
 ## Bronnen
 * [Svelte beginners guide in 2020 by Program with Erik](https://www.youtube.com/watch?v=FKP-hllHA74)
