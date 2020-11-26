@@ -1,5 +1,5 @@
 ## Starting up
-Ik begon met opzetten van de svelte app door een svelte starter te laden. Op tip van Didier kon ik de volgende command uitvoeren:
+Ik begon met opzetten van de svelte app door een svelte starter te laden. Didier gaf mij de tip om de volgende command uit te voeren:
 ```
 npx svite create -sg -t svelte-preprocess-auto --force
 ``` 
@@ -45,7 +45,7 @@ Vervolgens import ik die atoms in een molecuul genaamd NavigationBar.svelte:
 </Nav>
 ```
 
-Vervolgens riep ik de NavigationBar.svelte in mijn App.svelte om dit component te weergeven. 
+Daarna riep ik de NavigationBar.svelte in mijn App.svelte om dit component te weergeven. 
 ```javascript
 <script type="text/javascript">
   import Nested from './Nested.svelte';
@@ -71,7 +71,7 @@ Vervolgens riep ik de NavigationBar.svelte in mijn App.svelte om dit component t
 <NavBar/>
 ```
 
-En dit werkte prima. Vervolgens ben ik steeds componenten aan gaan maken zoals headers en paragraphs in een article component zetten en header, content en footer components voor organismes. 
+En dit werkte prima. Toen ben ik steeds componenten aan gaan maken zoals headers en paragraphs in een article component zetten en header, content en footer components voor organismes. 
 ### Atoms
 [![afbeelding.png](https://i.postimg.cc/63L4x8cX/afbeelding.png)](https://postimg.cc/DJ0wqyRj)
 
