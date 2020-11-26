@@ -21,7 +21,9 @@ const CBSStore = writable(data);
 export default CBSStore;
 ```
 
-Dit ging niet. Ik probeerde het voor nu eerst opnieuw met lokale data:
+Dit ging niet. Ik probeerde het voor nu eerst met een andere store die alleen lokale data heeft:
+
+_CBSProvincesStore _
 ```javascript 
 import { writable } from "svelte/store";
 
@@ -116,3 +118,18 @@ onDestroy(() =>{
         unsubCBS();
     });  
 ```
+
+Daarna herschreef ik de andere store ook door de data simpelweg op te vangen en die vervolgens op te slaan (zoals het ook hoort bij stores).
+
+_CBSStore_
+```javascript
+import { writable } from "svelte/store";
+
+let data = [];
+
+const CBSStore = writable(data);
+
+export default CBSStore;
+```
+
+En dit ging zo allemaal goed. Het enige wat ik nu nog wilde aanpassen. Was hoe ik dit kon opslaan in de local storage...
